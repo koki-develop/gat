@@ -59,6 +59,14 @@ var (
 
 	// --list-themes
 	flagListThemes bool
+
+	// --paging
+	flagPaging        string
+	flagPagingDefault = envOrDefault("GAT_PAGING", "auto")
+
+	// --pager
+	flagPager        string
+	flagPagerDefault = envOrDefault("GAT_PAGER", envOrDefault("PAGER", ""))
 )
 
 func init() {
@@ -76,6 +84,9 @@ func init() {
 	rootCmd.Flags().BoolVarP(&flagShowEnds, "show-ends", "E", false, "display $ at end of each line")
 	rootCmd.Flags().BoolVarP(&flagShowTabs, "show-tabs", "T", false, "display TAB characters as ^I")
 	rootCmd.Flags().BoolVarP(&flagShowAll, "show-all", "A", false, "equivalent to -vET")
+
+	rootCmd.Flags().StringVar(&flagPaging, "paging", flagPagingDefault, "when to use pager (auto, always, never)")
+	rootCmd.Flags().StringVar(&flagPager, "pager", flagPagerDefault, "pager command to use")
 
 	rootCmd.Flags().BoolVar(&flagListLangs, "list-langs", false, "print a list of supported languages for syntax highlighting")
 	rootCmd.Flags().BoolVar(&flagListFormats, "list-formats", false, "print a list of supported output formats")

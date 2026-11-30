@@ -68,6 +68,8 @@ Flags:
       --list-themes        print a list of supported themes with preview
       --mask-secrets       mask sensitive information (API keys, tokens)
       --no-resize          do not resize images
+      --pager string       pager command to use
+      --paging string      when to use pager (auto, always, never) (default "auto")
   -p, --pretty             whether to format a content pretty
   -M, --render-markdown    render markdown
   -A, --show-all           equivalent to -vET
@@ -190,6 +192,17 @@ function gess() {
   gat --force-color "$@" | less -R
 }
 ```
+
+### `--paging`
+
+Specify when to use a pager: `auto`, `always`, or `never` ( default: `auto` ).  
+In `auto` mode, output is paged when writing to a terminal and bypassed when piped or displaying Sixel images.  
+Alternatively, it can be set using the `GAT_PAGING` environment variable.
+
+### `--pager`
+
+Specify the pager command to use ( default: `less`, with `LESS=FRX` when `LESS` is unset ).  
+Alternatively, it can be set using the `GAT_PAGER` or `PAGER` environment variable (`GAT_PAGER` takes precedence).
 
 ### Print Image
 
